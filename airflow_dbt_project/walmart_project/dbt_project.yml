@@ -1,0 +1,29 @@
+name: walmart_project
+
+profile: walmart_project
+
+seed-paths: ["seeds"]
+model-paths: ["models"]
+macro-paths: ["macros"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+snapshot-paths: ["snapshots"]
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+
+models:
+  walmart_project:
+    silver_technical:
+      +materialized: table
+      +schema: silver_technical
+    silver_business:
+      +materialized: table
+      +schema: silver_business
+    gold:
+      +materialized: table
+      +schema: gold
+      ephemeral:
+        +materialized: ephemeral
+    

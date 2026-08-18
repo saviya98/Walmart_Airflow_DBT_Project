@@ -1,0 +1,12 @@
+walmart_project:
+  target: dev
+  outputs:
+    dev:
+      type: databricks
+      database: walmart
+      schema: dbt_schema
+      host: host
+      http_path: path
+      token: token
+      auth_type: token
+      threads: 16
